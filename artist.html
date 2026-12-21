@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="pageTitle">Artist — Rock 'n' Reel</title>
+<meta id="pageDesc" name="description" content="Artist profile — Rock 'n' Reel.">
+
+
+<link rel="stylesheet" href="css/rockreel.css">
+<link rel="stylesheet" href="css/remastered.css"></head>
+<body class="page-artists"><a class="skip" href="#main">Skip to content</a>
+
+<nav class="site-nav" aria-label="Main"><a class="logo" href="index.html">ROCK<span class="dot">’N’</span>REEL</a><button id="menu" aria-expanded="false" aria-controls="links">Menu +</button><div class="links" id="links"><a href="index.html">Discover</a><a href="timeline.html">Timeline</a><a href="genres.html">Family tree</a><a href="artists.html" aria-current="page">Artists</a><a href="charts.html">Charts</a><a href="moments.html">Moments</a><a href="artists.html?saved=1">My shelf</a></div></nav><main id="main">
+
+<noscript><p class="container note">Artist profiles need JavaScript. You can still read the <a href="timeline.html">timeline</a> and <a href="moments.html">moment stories</a>.</p></noscript><div id="artistRoot"></div>
+
+<div class="artist-notfound" id="notFound" style="display:none;">
+  <div class="eyebrow" style="justify-content:center;">Nobody by that name</div>
+  <h1>This artist isn't in the atlas yet.</h1>
+  <p>333 profiles and counting, but this one hasn't been added. Browse the full list instead.</p>
+  <a href="artists.html" class="btn btn-solid">← Back to all artists</a>
+</div>
+
+</main><footer class="site-footer">
+  <div class="container">
+    <div>Rock 'n' Reel — Follow the sound.</div>
+    <a href="artists.html" class="mono" style="font-size:12px;">← All artists</a>
+  </div>
+<div class="container micro"><a href="sources.html">About this edition & source notes ↗</a></div></footer>
+
+<script src="js/artists-data.js"></script>
+<script>
+  (function () {
+    var slug = new URLSearchParams(location.search).get('slug');
+    var artist = window.ARTISTS.find(function (a) { return a.slug === slug; });
+    var root = document.getElementById('artistRoot');
+
+    if (!artist) {
+      document.getElementById('notFound').style.display = 'block';
+      return;
+    }
+
+    var color = window.ERA_COLORS[artist.era];
+    var eraLabel = window.ERA_LABELS[artist.era];
+
+    document.getElementById('pageTitle').textContent = artist.name + ' — Rock \'n\' Reel';
+    document.getElementById('pageDesc').setAttribute('content', artist.name + ' — ' + artist.genre + ', ' + artist.country + ', ' + artist.active + '.');
+
+    var tagsHtml = (artist.tags || []).map(function (t) {
+      return '<a class="chip" href="genres.html#' + t + '">' + t.replace(/-/g, ' ') + '</a>';
+    }).join('');
+
+    var albumsHtml = artist.albums.map(function (al) { return '<li>' + al + '</li>'; }).join('');
+    var achievements = artist.achievements || [];
+    var achievementsHtml = achievements.map(function (a) { return '<li>' + a + '</li>'; }).join('');
+    var bioExtraHtml = artist.bioExtra ? '<p class="bio-extra">' + artist.bioExtra + '</p>' : '';
+
+    var bannerHtml = '';
+    if (artist.external) {
+      bannerHtml = '<div class="moment-banner" style="--mc:' + color + ';">' +
+        '<div class="mb-text"><div class="mb-k mono">Dedicated project</div><h4>The full deep dive lives on its own</h4></div>' +
+        '<a class="btn btn-solid" href="' + artist.external + '">Read the moment →</a>' +
+      '</div>';
+    } else if (artist.moment) {
+      bannerHtml = '<div class="moment-banner" style="--mc:' + color + ';">' +
+        '<div class="mb-text"><div class="mb-k mono">Featured moment</div><h4>This one has its own spotlight page</h4></div>' +
+        '<a class="btn btn-solid" href="moments/' + artist.moment + '.html">Read the moment →</a>' +
+      '</div>';
+    }
+
+    root.innerHTML =
+      '<header class="moment-hero" style="--mc:' + color + ';">' +
+        '<div class="container">' +
+          '<a href="artists.html" class="back">← All artists</a>' +
+          '<h1>' + artist.name + '</h1>' +
+          '<div class="sub">' + artist.genre + ' · ' + eraLabel + '</div>' +
+        '</div>' +
+      '</header>' +
+      '<section class="moment-body"><div class="container">' +
+        '<div class="stat-row">' +
+          '<div class="box"><div class="k">Active</div><div class="v">' + artist.active + '</div></div>' +
+          '<div class="box"><div class="k">Origin</div><div class="v">' + artist.country + '</div></div>' +
+          '<div class="box"><div class="k">Genre</div><div class="v">' + artist.genre + '</div></div>' +
+        '</div>' +
+        '<p>' + artist.bio + '</p>' +
+        bioExtraHtml +
+        (tagsHtml ? '<div class="artist-tags">' + tagsHtml + '</div>' : '') +
+        '<div class="profile-columns">' +
+          '<div class="albums-box"><div class="k mono">Selected recordings</div><ul>' + albumsHtml + '</ul></div>' +
+          (achievementsHtml ? '<div class="achievements-box"><div class="k mono">Catalog highlights</div><ul>' + achievementsHtml + '</ul></div>' : '') +
+        '</div>' +
+        bannerHtml +
+        '<div id="profile-tools"></div><div class="moment-nav" id="prevNext"></div>' +
+      '</div></section>';
+
+    // alphabetical prev/next, ignoring leading "The "
+    function sortKey(a) { return a.name.replace(/^(The|A)\s+/i, '').toLowerCase(); }
+    var sorted = window.ARTISTS.slice().sort(function (a, b) { return sortKey(a) < sortKey(b) ? -1 : 1; });
+    var idx = sorted.findIndex(function (a) { return a.slug === artist.slug; });
+    var prev = sorted[(idx - 1 + sorted.length) % sorted.length];
+    var next = sorted[(idx + 1) % sorted.length];
+    document.getElementById('prevNext').innerHTML =
+      '<a href="artist.html?slug=' + prev.slug + '">← ' + prev.name + '</a>' +
+      '<a href="artist.html?slug=' + next.slug + '">' + next.name + ' →</a>';
+  })();
+</script>
+<script src="js/edition.js"></script><script src="js/profile.js"></script><script src="js/press.js"></script></body>
+</html>

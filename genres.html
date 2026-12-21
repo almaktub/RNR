@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Family Tree — Rock ’n’ Reel</title>
+<meta name="description" content="44 rock subgenres mapped as a family tree — how blues, country and gospel became punk, metal, grunge and everything after.">
+
+
+<link rel="stylesheet" href="css/rockreel.css">
+<link rel="stylesheet" href="css/remastered.css"></head>
+<body class="page-genres"><a class="skip" href="#main">Skip to content</a>
+
+<nav class="site-nav" aria-label="Main"><a class="logo" href="index.html">ROCK<span class="dot">’N’</span>REEL</a><button id="menu" aria-expanded="false" aria-controls="links">Menu +</button><div class="links" id="links"><a href="index.html">Discover</a><a href="timeline.html">Timeline</a><a href="genres.html" aria-current="page">Family tree</a><a href="artists.html">Artists</a><a href="charts.html">Charts</a><a href="moments.html">Moments</a><a href="artists.html?saved=1">My shelf</a></div></nav><main id="main">
+
+<div class="container" style="padding-top:50px;">
+  <div class="eyebrow">44 styles, overlapping histories</div>
+  <h1 style="font-size:clamp(38px,6vw,64px); max-width:16ch;">The family tree.</h1>
+  <p style="color:var(--fg-dim); max-width:56ch; margin-top:16px; font-size:16.5px;">Pick a sound to find its artists. Lines trace selected influences. Dates are approximate.</p>
+</div>
+
+<div class="tree-legend">
+  <div class="item"><span class="sw" style="--c:var(--gold)"></span>Roots</div>
+  <div class="item"><span class="sw" style="--c:var(--era-60s)"></span>British / Psych / Prog</div>
+  <div class="item"><span class="sw" style="--c:var(--era-70s)"></span>Hard Rock / Metal</div>
+  <div class="item"><span class="sw" style="--c:var(--era-80s)"></span>Punk / Post-Punk / New Wave</div>
+  <div class="item"><span class="sw" style="--c:var(--era-90s)"></span>Grunge / Alternative</div>
+  <div class="item"><span class="sw" style="--c:var(--era-00s)"></span>Indie / Revival</div>
+</div>
+
+<div class="tree-wrap">
+  <div class="tree-canvas" id="treeCanvas" style="position:relative; margin-left:170px;">
+    <svg class="tree-svg" id="treeSvg"></svg>
+
+    <div class="tree-row" style="margin-top:20px;">
+      <span class="tree-row-label">Roots<br>pre-1950</span>
+      <div class="genre-node" id="blues" style="--fam-color:var(--gold)">Blues</div>
+      <div class="genre-node" id="country" style="--fam-color:var(--gold)">Country</div>
+      <div class="genre-node" id="gospel-rb" style="--fam-color:var(--gold)">Gospel &amp; R&amp;B</div>
+    </div>
+
+    <div class="tree-row">
+      <span class="tree-row-label">1950s</span>
+      <div class="genre-node root" id="rock-n-roll">Rock &amp; Roll</div>
+    </div>
+
+    <div class="tree-row">
+      <span class="tree-row-label">1960s</span>
+      <div class="genre-node" id="british-invasion" style="--fam-color:var(--era-60s)">British Invasion</div>
+      <div class="genre-node" id="garage-rock" style="--fam-color:var(--era-80s)">Garage Rock</div>
+      <div class="genre-node" id="folk-rock" style="--fam-color:var(--era-60s)">Folk Rock</div>
+      <div class="genre-node" id="hard-rock" style="--fam-color:var(--era-70s)">Hard Rock</div>
+    </div>
+
+    <div class="tree-row">
+      <span class="tree-row-label">1970s</span>
+      <div class="genre-node" id="psychedelic-rock" style="--fam-color:var(--era-60s)">Psychedelic Rock</div>
+      <div class="genre-node" id="glam-rock" style="--fam-color:var(--era-70s)">Glam Rock</div>
+      <div class="genre-node" id="southern-rock" style="--fam-color:var(--era-70s)">Southern Rock</div>
+      <div class="genre-node" id="punk-rock" style="--fam-color:var(--era-80s)">Punk Rock</div>
+      <div class="genre-node" id="krautrock" style="--fam-color:var(--era-60s)">Krautrock</div>
+    </div>
+
+    <div class="tree-row">
+      <span class="tree-row-label">1980s</span>
+      <div class="genre-node" id="prog-rock" style="--fam-color:var(--era-60s)">Prog Rock</div>
+      <div class="genre-node" id="heavy-metal" style="--fam-color:var(--era-70s)">Heavy Metal</div>
+      <div class="genre-node" id="post-punk" style="--fam-color:var(--era-80s)">Post-Punk</div>
+      <div class="genre-node" id="hardcore-punk" style="--fam-color:var(--era-80s)">Hardcore Punk</div>
+      <div class="genre-node" id="new-wave" style="--fam-color:var(--era-80s)">New Wave</div>
+      <div class="genre-node" id="gothic-rock" style="--fam-color:var(--era-80s)">Gothic Rock</div>
+      <div class="genre-node" id="industrial-rock" style="--fam-color:var(--era-80s)">Industrial Rock</div>
+      <div class="genre-node" id="thrash-metal" style="--fam-color:var(--era-70s)">Thrash Metal</div>
+      <div class="genre-node" id="death-metal" style="--fam-color:var(--era-70s)">Death Metal</div>
+      <div class="genre-node" id="doom-metal" style="--fam-color:var(--era-70s)">Doom Metal</div>
+      <div class="genre-node" id="black-metal" style="--fam-color:var(--era-70s)">Black Metal</div>
+      <div class="genre-node" id="post-hardcore" style="--fam-color:var(--era-80s)">Post-Hardcore</div>
+      <div class="genre-node" id="shoegaze" style="--fam-color:var(--era-90s)">Shoegaze</div>
+    </div>
+
+    <div class="tree-row">
+      <span class="tree-row-label">1990s</span>
+      <div class="genre-node" id="britpop" style="--fam-color:var(--era-60s)">Britpop</div>
+      <div class="genre-node" id="nu-metal" style="--fam-color:var(--era-70s)">Nu Metal</div>
+      <div class="genre-node" id="grunge" style="--fam-color:var(--era-90s)">Grunge</div>
+      <div class="genre-node" id="pop-punk" style="--fam-color:var(--era-80s)">Pop Punk</div>
+      <div class="genre-node" id="alternative-rock" style="--fam-color:var(--era-90s)">Alternative Rock</div>
+      <div class="genre-node" id="dream-pop" style="--fam-color:var(--era-90s)">Dream Pop</div>
+      <div class="genre-node" id="stoner-rock" style="--fam-color:var(--era-70s)">Stoner Rock</div>
+      <div class="genre-node" id="sludge-metal" style="--fam-color:var(--era-70s)">Sludge Metal</div>
+      <div class="genre-node" id="emo" style="--fam-color:var(--era-80s)">Emo</div>
+      <div class="genre-node" id="math-rock" style="--fam-color:var(--era-00s)">Math Rock</div>
+      <div class="genre-node" id="post-rock" style="--fam-color:var(--era-60s)">Post-Rock</div>
+      <div class="genre-node" id="ska-punk" style="--fam-color:var(--era-80s)">Ska Punk</div>
+    </div>
+
+    <div class="tree-row">
+      <span class="tree-row-label">2000s</span>
+      <div class="genre-node" id="post-grunge" style="--fam-color:var(--era-90s)">Post-Grunge</div>
+      <div class="genre-node" id="garage-rock-revival" style="--fam-color:var(--era-00s)">Garage Rock Revival</div>
+      <div class="genre-node" id="indie-rock" style="--fam-color:var(--era-00s)">Indie Rock</div>
+      <div class="genre-node" id="screamo" style="--fam-color:var(--era-80s)">Screamo</div>
+    </div>
+
+    <div class="tree-row" style="margin-bottom:20px;">
+      <span class="tree-row-label">2010s–Now</span>
+      <div class="genre-node" id="modern-alt-rock" style="--fam-color:var(--era-00s)">Modern Alt Rock</div>
+      <div class="genre-node" id="indie-folk" style="--fam-color:var(--era-00s)">Indie Folk</div>
+    </div>
+  </div>
+</div>
+
+<div class="genre-panel">
+  <span class="close-btn">✕ close</span>
+  <div class="decade mono"></div>
+  <h3></h3>
+  <p></p>
+  <div class="acts mono"></div>
+</div>
+
+</main><footer class="site-footer">
+  <div class="container">
+    <div>Rock ’n’ Reel — Follow the sound.</div>
+    <a href="moments.html" class="mono" style="font-size:12px;">Next: the moments →</a>
+  </div>
+<div class="container micro"><a href="sources.html">About this edition & source notes ↗</a></div></footer>
+
+<script src="js/artists-data.js"></script>
+<script src="js/rockreel.js"></script>
+<script>
+  var GENRE_DATA = {
+    "blues": { decade: "1900s–1940s", label: "Blues", color: "#f2c14e", blurb: "The root system. Call-and-response, the twelve-bar form, and the bent ‘blue’ note that rock never let go of.", acts: "Muddy Waters, Robert Johnson, Howlin' Wolf" },
+    "country": { decade: "1920s–1940s", label: "Country", color: "#f2c14e", blurb: "Brought the guitar-picking, the storytelling and the twang. Rockabilly is basically country that discovered a backbeat.", acts: "Hank Williams, Jimmie Rodgers" },
+    "gospel-rb": { decade: "1930s–1940s", label: "Gospel & R&B", color: "#f2c14e", blurb: "Church call-and-response plus the electric backbeat of postwar R&B — the vocal power rock and roll runs on.", acts: "Sister Rosetta Tharpe, Ruth Brown" },
+    "rock-n-roll": { decade: "1950s", label: "Rock & Roll", color: "#f2c14e", blurb: "Where the roots converge. A backbeat, a guitar solo, and teenagers with a radio dial — the trunk everything else grows out of.", acts: "Elvis Presley, Chuck Berry, Little Richard" },
+    "british-invasion": { decade: "1962–1966", label: "British Invasion", color: "#ff3b30", blurb: "UK bands sell American blues and rock back to America with sharper suits and bigger hooks.", acts: "The Beatles, The Rolling Stones, The Kinks" },
+    "garage-rock": { decade: "1963–1967", label: "Garage Rock", color: "#22d3ee", blurb: "Three chords, a cheap amp and a basement — the raw flipside to the Invasion’s pop sheen.", acts: "The Sonics, ? and the Mysterians" },
+    "folk-rock": { decade: "1965–1968", label: "Folk Rock", color: "#ff3b30", blurb: "Dylan plugs in, The Byrds jangle a Rickenbacker, and protest songs get a backbeat.", acts: "Bob Dylan, The Byrds" },
+    "hard-rock": { decade: "1968–1972", label: "Hard Rock", color: "#a855f7", blurb: "Blues rock turned up past the point of politeness — heavier riffs, longer solos, louder amps.", acts: "Led Zeppelin, Deep Purple" },
+    "psychedelic-rock": { decade: "1966–1969", label: "Psychedelic Rock", color: "#ff3b30", blurb: "Studio effects, Eastern instrumentation and lyrics about literally anything else. Rock goes looking for the cosmic.", acts: "Pink Floyd, Jimi Hendrix" },
+    "glam-rock": { decade: "1971–1975", label: "Glam Rock", color: "#a855f7", blurb: "Platform boots, eyeliner and a riff you can still sing decades later.", acts: "T. Rex, David Bowie" },
+    "southern-rock": { decade: "1970–1977", label: "Southern Rock", color: "#a855f7", blurb: "Hard rock filtered through Dixie — twin lead guitars, blues-boogie grooves, a drawl in the vocal.", acts: "Lynyrd Skynyrd, The Allman Brothers Band" },
+    "punk-rock": { decade: "1974–1979", label: "Punk Rock", color: "#22d3ee", blurb: "A backlash to prog’s excess: fast, short, deliberately unpolished, and furious about something.", acts: "Ramones, Sex Pistols" },
+    "prog-rock": { decade: "1969–1976", label: "Prog Rock", color: "#ff3b30", blurb: "Concept albums, odd time signatures, and songs that take up an entire side of vinyl.", acts: "Yes, King Crimson, Genesis" },
+    "heavy-metal": { decade: "1970–1980", label: "Heavy Metal", color: "#a855f7", blurb: "Hard rock’s darker, heavier cousin — detuned riffs, horror-movie imagery, volume as a genre requirement.", acts: "Black Sabbath, Judas Priest" },
+    "post-punk": { decade: "1978–1984", label: "Post-Punk", color: "#22d3ee", blurb: "Punk’s energy without the three-chord limit — angular guitars, dub basslines, a colder atmosphere.", acts: "Joy Division, Talking Heads" },
+    "hardcore-punk": { decade: "1980–1986", label: "Hardcore Punk", color: "#22d3ee", blurb: "Punk sped up and toughened up, born in American basements and VFW halls.", acts: "Black Flag, Minor Threat" },
+    "new-wave": { decade: "1978–1985", label: "New Wave", color: "#22d3ee", blurb: "Post-punk meets synthesizers meets a music-video budget. Danceable, hooky, MTV-ready.", acts: "Talking Heads, Blondie" },
+    "britpop": { decade: "1993–1997", label: "Britpop", color: "#ff3b30", blurb: "A very British answer to grunge — Kinks and Beatles worship, packaged for a mid-90s chart war.", acts: "Oasis, Blur, Pulp" },
+    "nu-metal": { decade: "1994–2003", label: "Nu Metal", color: "#a855f7", blurb: "Metal riffs, hip-hop rhythm and alt-rock angst thrown in a blender for the Total Request Live era.", acts: "Korn, Linkin Park" },
+    "grunge": { decade: "1988–1994", label: "Grunge", color: "#84cc16", blurb: "Punk’s aggression and metal’s heaviness, filtered through Seattle’s rain and secondhand flannel.", acts: "Nirvana, Pearl Jam, Soundgarden" },
+    "pop-punk": { decade: "1990s–2000s", label: "Pop Punk", color: "#22d3ee", blurb: "Punk’s speed with pop’s melodies with room for both personal and political lyrics — built for a sing-along.", acts: "Green Day, blink-182" },
+    "alternative-rock": { decade: "1985–1999", label: "Alternative Rock", color: "#84cc16", blurb: "The catch-all for guitar bands that didn’t fit radio’s boxes — until it became the biggest box of all.", acts: "R.E.M., Pixies, Radiohead" },
+    "post-grunge": { decade: "1994–2005", label: "Post-Grunge", color: "#84cc16", blurb: "Grunge’s sound with the rough edges sanded off for mainstream rock radio.", acts: "Foo Fighters, Creed" },
+    "garage-rock-revival": { decade: "2001–2006", label: "Garage Rock Revival", color: "#f97316", blurb: "A back-to-basics reaction to nu-metal’s polish — cheap amps again, on purpose this time.", acts: "The Strokes, The White Stripes, Interpol, Franz Ferdinand, Arctic Monkeys" },
+    "indie-rock": { decade: "1980s–now", label: "Indie Rock", color: "#f97316", blurb: "Guitar music made and released outside the major-label system — an ethos as much as a sound.", acts: "Pavement, Arcade Fire" },
+    "modern-alt-rock": { decade: "2010s–now", label: "Modern Alt Rock", color: "#f97316", blurb: "Whatever guitar music sounds like once it has to compete with a phone for your attention.", acts: "The 1975, Wolf Alice" },
+    "indie-folk": { decade: "2000s–now", label: "Indie Folk", color: "#f97316", blurb: "Indie rock’s quieter cousin — acoustic instrumentation, hushed vocals, still fundamentally a guitar band.", acts: "Bon Iver, Fleet Foxes" },
+    "krautrock": { decade: "1968–1975", label: "Krautrock", color: "#ff3b30", blurb: "West German bands took psychedelia's experimentation and locked it to a hypnotic, motorik drumbeat — a direct ancestor of post-punk and electronic music.", acts: "Kraftwerk, Can, Neu!" },
+    "gothic-rock": { decade: "1979–1985", label: "Gothic Rock", color: "#22d3ee", blurb: "Post-punk's atmosphere pushed toward the theatrical and macabre — smeared eyeliner, cavernous reverb, doom as an aesthetic choice.", acts: "Siouxsie and the Banshees, The Cure" },
+    "industrial-rock": { decade: "1980s–1990s", label: "Industrial Rock", color: "#22d3ee", blurb: "New wave's synthetic textures pushed somewhere colder and more mechanical — factory-floor noise treated as rhythm.", acts: "Nine Inch Nails, Rammstein" },
+    "thrash-metal": { decade: "1981–1988", label: "Thrash Metal", color: "#a855f7", blurb: "Heavy metal sped up to hardcore-punk tempos without losing any of the riffing — the genre's fastest, most aggressive mainstream wing.", acts: "Metallica, Slayer" },
+    "death-metal": { decade: "1983–1991", label: "Death Metal", color: "#a855f7", blurb: "Thrash pushed further into growled vocals and technical extremity — horror-movie subject matter played at maximum ferocity.", acts: "Sepultura, Gojira" },
+    "doom-metal": { decade: "1980s", label: "Doom Metal", color: "#a855f7", blurb: "Heavy metal slowed all the way down — crushing tempos built for dread rather than speed, tracing straight back to Black Sabbath's first riff.", acts: "Black Sabbath, Paradise Lost" },
+    "black-metal": { decade: "1980s–1990s", label: "Black Metal", color: "#a855f7", blurb: "Raw production, shrieked vocals and openly antagonistic imagery — Norway's early-90s scene turned the genre into rock's most extreme fringe.", acts: "Mayhem, Darkthrone" },
+    "post-hardcore": { decade: "1984–1990", label: "Post-Hardcore", color: "#22d3ee", blurb: "Hardcore's intensity without the genre's rigid rules — more melodic, more experimental, and considerably less interested in being fast for its own sake.", acts: "Fugazi, At the Drive-In" },
+    "shoegaze": { decade: "1988–1992", label: "Shoegaze", color: "#84cc16", blurb: "Layers of effects-heavy guitars blur into a dense texture, often with vocals mixed into the sound rather than placed above it.", acts: "My Bloody Valentine, Slowdive" },
+    "dream-pop": { decade: "1980s–1990s", label: "Dream Pop", color: "#84cc16", blurb: "A related, overlapping tradition of atmosphere and melody — ethereal vocals floating over shimmering, reverb-heavy guitar textures.", acts: "Cocteau Twins, Beach House" },
+    "stoner-rock": { decade: "1990s", label: "Stoner Rock", color: "#a855f7", blurb: "Desert-scene hard rock slowed down and fuzzed out — Black Sabbath's riffs reheated for generator-powered shows in the California desert.", acts: "Kyuss, Queens of the Stone Age" },
+    "sludge-metal": { decade: "1990s", label: "Sludge Metal", color: "#a855f7", blurb: "Doom's crawl and hardcore's aggression combined into something even heavier and dirtier than either genre alone.", acts: "Mastodon, High on Fire" },
+    "emo": { decade: "1990s", label: "Emo", color: "#22d3ee", blurb: "Post-hardcore turned inward — confessional, emotionally raw lyrics over melodic, dynamic guitar work.", acts: "Sunny Day Real Estate, Jimmy Eat World" },
+    "math-rock": { decade: "1990s–2000s", label: "Math Rock", color: "#f97316", blurb: "Odd time signatures and angular, interlocking guitar parts treated with the same rigor as a math problem — technical to the point of showing off, on purpose.", acts: "Foals, Black Midi" },
+    "post-rock": { decade: "1990s", label: "Post-Rock", color: "#ff3b30", blurb: "Rock instrumentation used to build slow, wordless crescendos instead of verses and choruses — closer to modern classical music than a rock song.", acts: "Sigur Rós, Explosions in the Sky" },
+    "ska-punk": { decade: "1990s", label: "Ska Punk", color: "#22d3ee", blurb: "Punk's speed and horns-driven ska rhythm collided into one of the 90s' most purely danceable rock hybrids.", acts: "Sublime, Rancid" },
+    "screamo": { decade: "2000s", label: "Screamo", color: "#22d3ee", blurb: "Emo's confessional streak pushed into full-throated screaming and heavier, more chaotic instrumentation.", acts: "Thursday, Bring Me the Horizon" }
+  };
+
+  var CONNECTIONS = [
+    { from: "blues", to: "rock-n-roll", color: "#f2c14e" },
+    { from: "country", to: "rock-n-roll", color: "#f2c14e" },
+    { from: "gospel-rb", to: "rock-n-roll", color: "#f2c14e" },
+    { from: "rock-n-roll", to: "british-invasion", color: "#ff3b30" },
+    { from: "rock-n-roll", to: "garage-rock", color: "#22d3ee" },
+    { from: "rock-n-roll", to: "folk-rock", color: "#ff3b30" },
+    { from: "rock-n-roll", to: "hard-rock", color: "#a855f7" },
+    { from: "british-invasion", to: "psychedelic-rock", color: "#ff3b30" },
+    { from: "british-invasion", to: "britpop", color: "#ff3b30" },
+    { from: "psychedelic-rock", to: "prog-rock", color: "#ff3b30" },
+    { from: "hard-rock", to: "heavy-metal", color: "#a855f7" },
+    { from: "hard-rock", to: "glam-rock", color: "#a855f7" },
+    { from: "hard-rock", to: "southern-rock", color: "#a855f7" },
+    { from: "garage-rock", to: "punk-rock", color: "#22d3ee" },
+    { from: "punk-rock", to: "post-punk", color: "#22d3ee" },
+    { from: "punk-rock", to: "hardcore-punk", color: "#22d3ee" },
+    { from: "post-punk", to: "new-wave", color: "#22d3ee" },
+    { from: "hardcore-punk", to: "grunge", color: "#84cc16" },
+    { from: "hardcore-punk", to: "pop-punk", color: "#22d3ee" },
+    { from: "heavy-metal", to: "nu-metal", color: "#a855f7" },
+    { from: "alternative-rock", to: "grunge", color: "#84cc16" },
+    { from: "grunge", to: "post-grunge", color: "#84cc16" },
+    { from: "alternative-rock", to: "nu-metal", color: "#a855f7" },
+    { from: "garage-rock", to: "garage-rock-revival", color: "#f97316" },
+    { from: "alternative-rock", to: "indie-rock", color: "#f97316" },
+    { from: "post-grunge", to: "modern-alt-rock", color: "#f97316" },
+    { from: "indie-rock", to: "modern-alt-rock", color: "#f97316" },
+    { from: "indie-rock", to: "indie-folk", color: "#f97316" },
+    { from: "psychedelic-rock", to: "krautrock", color: "#ff3b30" },
+    { from: "post-punk", to: "gothic-rock", color: "#22d3ee" },
+    { from: "new-wave", to: "industrial-rock", color: "#22d3ee" },
+    { from: "heavy-metal", to: "thrash-metal", color: "#a855f7" },
+    { from: "thrash-metal", to: "death-metal", color: "#a855f7" },
+    { from: "heavy-metal", to: "doom-metal", color: "#a855f7" },
+    { from: "heavy-metal", to: "black-metal", color: "#a855f7" },
+    { from: "doom-metal", to: "stoner-rock", color: "#a855f7" },
+    { from: "hard-rock", to: "stoner-rock", color: "#a855f7" },
+    { from: "doom-metal", to: "sludge-metal", color: "#a855f7" },
+    { from: "hardcore-punk", to: "sludge-metal", color: "#a855f7" },
+    { from: "hardcore-punk", to: "post-hardcore", color: "#22d3ee" },
+    { from: "post-hardcore", to: "emo", color: "#22d3ee" },
+    { from: "emo", to: "screamo", color: "#22d3ee" },
+    { from: "post-hardcore", to: "math-rock", color: "#f97316" },
+    { from: "indie-rock", to: "math-rock", color: "#f97316" },
+    { from: "prog-rock", to: "post-rock", color: "#ff3b30" },
+    { from: "post-punk", to: "post-rock", color: "#ff3b30" },
+    { from: "post-punk", to: "shoegaze", color: "#84cc16" },
+    { from: "psychedelic-rock", to: "shoegaze", color: "#84cc16" },
+    { from: "dream-pop", to: "shoegaze", color: "#84cc16" },
+    { from: "new-wave", to: "dream-pop", color: "#84cc16" },
+    { from: "punk-rock", to: "ska-punk", color: "#22d3ee" }
+  ];
+
+  document.addEventListener('DOMContentLoaded', function () {
+    RockReel.initTree('#treeCanvas', '#treeSvg', CONNECTIONS);
+    RockReel.initGenrePanel(GENRE_DATA);
+
+    // arriving from an artist profile's genre tag (genres.html#slug) opens that node's panel
+    var hashId = location.hash.replace('#', '');
+    if (hashId && GENRE_DATA[hashId]) {
+      var node = document.getElementById(hashId);
+      if (node) {
+        node.click();
+        setTimeout(function () { node.scrollIntoView({ behavior: 'auto', block: 'center' }); }, 100);
+      }
+    }
+  });
+</script>
+<script src="js/edition.js"></script><script src="js/genres-edition.js"></script><script src="js/press.js"></script></body>
+</html>
